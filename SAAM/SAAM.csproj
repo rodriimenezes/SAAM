@@ -7,4 +7,8 @@
     <UserSecretsId>501956c4-4f89-4c56-96eb-05a38af37ee0</UserSecretsId>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="SpotifyAPI.Web" Version="7.4.2" />
+  </ItemGroup>
+
 </Project>
