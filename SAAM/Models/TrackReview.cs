@@ -1,14 +1,16 @@
 ﻿namespace SAAM.Models
 {
-    public class TrackRanking
+    public class TrackReview
     {
         public int Id { get; set; }
         public int UserId { get; set; }
+        public User? User { get; set; }
         public int TrackId { get; set; }
+        public Track? Track { get; set; }
         public double Rating { get; set; }
         public DateTime ReviewDate { get; set; } = DateTime.Now;
 
-        public TrackRanking(int id, int userId, int trackId, double rating)
+        public TrackReview(int id, int userId, int trackId, double rating)
         {
             Id = id;
             UserId = userId;

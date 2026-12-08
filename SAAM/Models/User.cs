@@ -10,6 +10,9 @@
         public string Biography { get; set; }
         public DateTime RegisterDate { get; set; } = DateTime.Now;
 
+        public List<TrackReview> TrackReviews { get; set; } = new List<TrackReview>();
+        public List<AlbumReview> AlbumReviews { get; set; } = new List<AlbumReview>();
+
         public User(int id, string username, string displayName, string email, string profilePicturePath, string biography)
         {
             Id = id;

@@ -6,7 +6,8 @@
         
         public double AverageRating { get; set; } = 0.0;
 
-        public List<AlbumReview> Ratings { get; set; } = new List<AlbumReview>();
+        public List<Track> Tracks { get; set; } = new List<Track>();
+        public List<AlbumReview> AlbumReviews { get; set; } = new List<AlbumReview>();
 
 
         public Album(string id) 
@@ -16,13 +17,13 @@
 
         public void UpdateAverageRating()
         {
-            if (Ratings.Any())
+            if (AlbumReviews.Any())
             {
-                foreach(var rating in Ratings)
+                foreach(var rating in AlbumReviews)
                 {
                     AverageRating += rating.Rating;
                 }
-                AverageRating /= Ratings.Count;
+                AverageRating /= AlbumReviews.Count;
             }
         }
     }

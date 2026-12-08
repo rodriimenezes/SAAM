@@ -4,11 +4,14 @@
     {
         public int Id {  get; set; }
         public int AlbumId { get; set; }
+        public Album? Album { get; set; }
         public int TrackNumber { get; set; }
         public int DurationSeconds { get; set; }
         public int RatingCount { get; set; } = 0;
         public double AverageRating { get; set; } = 0.0;
         public string? Title { get; set; }
+
+        public List<TrackReview> TrackReviews { get; set; } = new List<TrackReview>();
 
         public Track(int id, int albumId, int trackNumber, int durationSeconds, string title) 
         {
@@ -21,7 +24,7 @@
 
         public Track() { }
 
-        // TODO: tratamento de erros.
+        
         public void UpdateAverageRating(double newRating)
         {
             RatingCount++;
