@@ -1,3 +1,5 @@
+using SpotifyAPI.Web;
+
 namespace SAAM
 {
     public class Program
@@ -5,6 +7,15 @@ namespace SAAM
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            var clientId = builder.Configuration["Spotify:ClientId"]!;
+            var clientSecret = builder.Configuration["Spotify:ClientSecret"]!;
+
+            var spotifyConfig = SpotifyClientConfig
+                .CreateDefault()
+                .WithAuthenticator(new ClientCredentialsAuthenticator(clientId, clientSecret));
+
+            builder.Services.AddSingleton<ISpotifyClient>(new SpotifyClient(spotifyConfig));
 
             // Add services to the container.
             builder.Services.AddRazorPages();
