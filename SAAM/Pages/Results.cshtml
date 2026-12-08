@@ -11,6 +11,7 @@
         {
             <li>
                 <strong>@album.Name</strong> - @string.Join(", ", album.Artists.Select(a => a.Name))
+                <a asp-page="/Album/Index" asp-route-id="@album.Id" class="btn btn-primary">Ver Álbum</a>
             </li>
         }
     </ul>
