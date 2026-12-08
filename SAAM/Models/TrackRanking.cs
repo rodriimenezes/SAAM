@@ -2,11 +2,11 @@
 {
     public class TrackRanking
     {
-        private int Id { get; set; }
-        private int UserId { get; set; }
-        private int TrackId { get; set; }
-        private double Rating { get; set; }
-        private DateTime ReviewDate { get; set; } = DateTime.Now;
+        public int Id { get; set; }
+        public int UserId { get; set; }
+        public int TrackId { get; set; }
+        public double Rating { get; set; }
+        public DateTime ReviewDate { get; set; } = DateTime.Now;
 
         public TrackRanking(int id, int userId, int trackId, double rating)
         {

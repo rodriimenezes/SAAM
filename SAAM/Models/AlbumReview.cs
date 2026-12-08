@@ -2,12 +2,12 @@
 {
     public class AlbumReview
     {
-        private int Id { get; set; }
-        private int UserId { get; set; }
-        private int AlbumId { get; set; }
-        private double Rating { get; set; }
-        private string Description { get; set; } = string.Empty;
-        private DateTime ReviewDate { get; set; } = DateTime.Now;
+        public int Id { get; set; }
+        public int UserId { get; set; }
+        public int AlbumId { get; set; }
+        public double Rating { get; set; }
+        public string Description { get; set; } = string.Empty;
+        public DateTime ReviewDate { get; set; } = DateTime.Now;
 
         public AlbumReview(int id, int userId, int albumId, double rating, string? description)
         {

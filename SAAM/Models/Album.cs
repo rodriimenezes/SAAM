@@ -2,28 +2,28 @@
 {
     public class Album
     {
-        private int Id { get; set; }
-        private int ReleaseYear { get; set; }
-        private string Title { get; set; }
-        private string ArtistName { get; set; }
-        private string CoverImagePath { get; set; }
-        private int RatingCount { get; set; } = 0;
-        private double AverageRating { get; set; } = 0.0;
+        public string Id { get; set; }
+        
+        public double AverageRating { get; set; } = 0.0;
 
-        public Album(int id, int releaseYear, string title, string artistName, string coverImagePath) 
+        public List<AlbumReview> Ratings { get; set; } = new List<AlbumReview>();
+
+
+        public Album(string id) 
         { 
             Id = id;
-            ReleaseYear = releaseYear;
-            Title = title;
-            ArtistName = artistName;
-            CoverImagePath = coverImagePath;
         }
 
-        // TODO: tratamento de erros.
-        public void UpdateAverageRating(double newRating)
+        public void UpdateAverageRating()
         {
-            RatingCount++;
-            AverageRating = (AverageRating + newRating) / RatingCount;
+            if (Ratings.Any())
+            {
+                foreach(var rating in Ratings)
+                {
+                    AverageRating += rating.Rating;
+                }
+                AverageRating /= Ratings.Count;
+            }
         }
     }
 }

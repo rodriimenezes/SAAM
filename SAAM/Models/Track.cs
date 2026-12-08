@@ -2,13 +2,13 @@
 {
     public class Track
     {
-        private int Id {  get; set; }
-        private int AlbumId { get; set; }
-        private int TrackNumber { get; set; }
-        private int DurationSeconds { get; set; }
-        private int RatingCount { get; set; } = 0;
-        private double AverageRating { get; set; } = 0.0;
-        private string? Title { get; set; }
+        public int Id {  get; set; }
+        public int AlbumId { get; set; }
+        public int TrackNumber { get; set; }
+        public int DurationSeconds { get; set; }
+        public int RatingCount { get; set; } = 0;
+        public double AverageRating { get; set; } = 0.0;
+        public string? Title { get; set; }
 
         public Track(int id, int albumId, int trackNumber, int durationSeconds, string title) 
         {
