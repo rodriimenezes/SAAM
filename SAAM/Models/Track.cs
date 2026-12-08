@@ -4,6 +4,7 @@
     {
         public int Id {  get; set; }
         public int AlbumId { get; set; }
+        public string SpotifyId { get; set; } = string.Empty;
         public Album? Album { get; set; }
         public int TrackNumber { get; set; }
         public int DurationSeconds { get; set; }

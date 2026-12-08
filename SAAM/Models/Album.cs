@@ -2,15 +2,16 @@
 {
     public class Album
     {
-        public string Id { get; set; }
-        
+        public int Id { get; set; }
+        public string SpotifyId { get; set; } = string.Empty;
+
         public double AverageRating { get; set; } = 0.0;
 
         public List<Track> Tracks { get; set; } = new List<Track>();
         public List<AlbumReview> AlbumReviews { get; set; } = new List<AlbumReview>();
 
 
-        public Album(string id) 
+        public Album(int id) 
         { 
             Id = id;
         }

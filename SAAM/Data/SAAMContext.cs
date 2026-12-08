@@ -9,37 +9,16 @@ namespace SAAM.Data
         {
         }
 
-        public DbSet<User> Users { get; set; }
-        public DbSet<Album> Albums { get; set; }
-        public DbSet<AlbumReview> AlbumReviews { get; set; }
-        public DbSet<Track> Tracks { get; set; }
-        public DbSet<TrackReview> TrackRankings { get; set; }
+        public DbSet<User> Users => Set<User>();
+        public DbSet<Album> Albums => Set<Album>();
+        public DbSet<AlbumReview> AlbumReviews => Set<AlbumReview>();
+        public DbSet<Track> Tracks => Set<Track>();
+        public DbSet<TrackReview> TrackRankings => Set<TrackReview>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-            modelBuilder.Entity<AlbumReview>(entity =>
-            {
-                entity.HasOne(r => r.User)
-                      .WithMany(u => u.AlbumReviews)
-                      .HasForeignKey(r => r.UserId);
-
-                entity.HasOne(r => r.Album)
-                      .WithMany(a => a.AlbumReviews)
-                      .HasForeignKey(r => r.AlbumId);
-            });
-
-            modelBuilder.Entity<TrackReview>(entity =>
-            {
-                entity.HasOne(r => r.User)
-                      .WithMany(u => u.TrackReviews)
-                      .HasForeignKey(r => r.UserId);
-
-                entity.HasOne(r => r.Track)
-                      .WithMany(t => t.TrackReviews)
-                      .HasForeignKey(r => r.TrackId);
-            });
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(SAAMContext).Assembly);
         }
     }
 }

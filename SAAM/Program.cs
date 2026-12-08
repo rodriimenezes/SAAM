@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using SAAM.Data;
 using SpotifyAPI.Web;
 
 namespace SAAM
@@ -7,6 +9,9 @@ namespace SAAM
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<SAAMContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var clientId = builder.Configuration["Spotify:ClientId"]!;
             var clientSecret = builder.Configuration["Spotify:ClientSecret"]!;
