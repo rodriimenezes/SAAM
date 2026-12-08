@@ -1,0 +1,18 @@
+﻿@page
+@model SAAM.Pages.SearchModel
+@{
+    ViewData["Title"] = "Busca por álbum";
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>   
+}
+
+<form method="post" asp-page="/Results">
+    <div class="form-group">
+        <label for="searchTerm">Digite o nome do álbum:</label>
+        <input type="text" class="form-control" id="searchTerm" name="searchTerm" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Buscar</button>
+</form>

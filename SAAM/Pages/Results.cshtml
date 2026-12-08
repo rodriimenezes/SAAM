@@ -1,0 +1,21 @@
+﻿@page "{searchTerm}"
+@model SAAM.Pages.ResultsModel
+@{
+    ViewData["Title"] = "Resultados";
+}
+
+@if (Model.SearchResults != null && Model.SearchResults.Any())
+{
+    <ul>
+        @foreach (var album in Model.SearchResults)
+        {
+            <li>
+                <strong>@album.Name</strong> - @string.Join(", ", album.Artists.Select(a => a.Name))
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <div class="alert alert-danger">Não foram encontrados álbuns para o termo de busca especificado.</div>
+}
