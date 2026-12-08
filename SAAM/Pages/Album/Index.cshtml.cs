@@ -15,6 +15,7 @@ namespace SAAM.Pages.Album
 
         public FullAlbum? Album { get; set; }
         public IList<SimpleTrack> Tracks { get; set; } = [];
+        public Image? AlbumCover { get; set; }
 
         public async Task<IActionResult> OnGetAsync(string? id)
         {
@@ -28,6 +29,8 @@ namespace SAAM.Pages.Album
                 Album = await _spotifyClient.Albums.Get(id);
 
                 Tracks = await _spotifyClient.PaginateAll(Album.Tracks);
+                
+                AlbumCover = Album.Images.FirstOrDefault();
 
                 return Page();
             }

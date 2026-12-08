@@ -6,10 +6,14 @@
 
 @if (Model.Album != null)
 {
-    <div class="card">
+    <div class="card" style="display: flex; flex-direction: row; align-items: center; justify-content: start; padding-left: 1rem;">
+        @if (Model.AlbumCover != null)
+        {
+            <img src="@Model.AlbumCover.Url" class="card-img-top" alt="@Model.Album.Name" style="height: 200px; width: 200px;">
+        }
         <div class="card-body">
-            <h5 class="card-title">@Model.Album.Name</h5>
-            <p class="card-text">Artistas: @string.Join(", ", Model.Album.Artists.Select(a => a.Name))</p>
+            <h5 class="card-title"><strong>@Model.Album.Name</strong></h5>
+            <p class="card-text">Artista@(Model.Album.Artists.Count == 1 ? "" : "s"): @string.Join(", ", Model.Album.Artists.Select(a => a.Name))</p>
             <p class="card-text">Lançamento: @Model.Album.ReleaseDate</p>
             <p class="card-text">Total de faixas: @Model.Album.TotalTracks</p>
             <a href="@Model.Album.ExternalUrls["spotify"]" target="_blank" class="btn btn-primary">Abrir no Spotify</a>
