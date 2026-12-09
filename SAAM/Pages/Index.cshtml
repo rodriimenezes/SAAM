@@ -8,6 +8,9 @@
     @if (User.Identity?.IsAuthenticated == true)
     {
         <span>Olá, @User.Identity.Name!</span>
+        <form method="post" asp-page="/Account/Logout">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
+        </form>
     }
     else
     {

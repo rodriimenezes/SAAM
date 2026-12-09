@@ -16,7 +16,16 @@
             <p class="card-text">Artista@(Model.Album.Artists.Count == 1 ? "" : "s"): @string.Join(", ", Model.Album.Artists.Select(a => a.Name))</p>
             <p class="card-text">Lançamento: @Model.Album.ReleaseDate</p>
             <p class="card-text">Total de faixas: @Model.Album.TotalTracks</p>
-            <a href="@Model.Album.ExternalUrls["spotify"]" target="_blank" class="btn btn-primary">Abrir no Spotify</a>
+            <a href="@Model.Album.ExternalUrls["spotify"]" target="_blank" class="btn btn-secondary">Abrir no Spotify</a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a href="#" class="btn btn-primary">Criar Avaliação</a>
+            }
+            else
+            {
+                <a asp-page="/Account/Login" class="btn btn-primary">Fazer Login para Criar Avaliação</a>
+            }
         </div>
     </div>
 
