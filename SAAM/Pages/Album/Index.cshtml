@@ -1,7 +1,7 @@
 ﻿@page "{id}"
 @model SAAM.Pages.Album.IndexModel
 @{
-    ViewData["Title"] = Model.DbAlbum == null ? Model.SpotifyAlbum.Name : Model.DbAlbum.Name;
+    ViewData["Title"] = Model.DbAlbum?.Name ?? Model.SpotifyAlbum?.Name ?? "Detalhes do Álbum";
 }
 
 @if (Model.SpotifyAlbum != null)
@@ -83,8 +83,3 @@
         </ul>
     }
 }
-
-<form method="post" asp-page-handler="Atualizar">
-    <button type="submit" class="btn btn-outline-primary btn-sm">Sincronizar com Spotify</button>
-</form>
-

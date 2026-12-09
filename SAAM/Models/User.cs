@@ -33,10 +33,5 @@ namespace SAAM.Models
         }
 
         public User() { }
-
-        // TODO: implementar as lógicas
-        public void UpdateDisplayName() { }
-        public void UpdateBiography() { }
-        public void UpdateProfilePicture() { }
     }
 }
