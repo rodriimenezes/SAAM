@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using SAAM.Data;
 using SpotifyAPI.Web;
@@ -21,6 +22,15 @@ namespace SAAM
                 .WithAuthenticator(new ClientCredentialsAuthenticator(clientId, clientSecret));
 
             builder.Services.AddSingleton<ISpotifyClient>(new SpotifyClient(spotifyConfig));
+
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(options =>
+                {
+                    options.LoginPath = "/Account/Login";
+                    options.AccessDeniedPath = "/Account/Login";
+                });
+
+            builder.Services.AddAuthorization();
 
             // Add services to the container.
             builder.Services.AddRazorPages();
