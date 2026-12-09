@@ -33,12 +33,14 @@ namespace SAAM.Pages.Account
                 return RedirectToPage("/Index");
             }
 
+            var cleanUsername = username.Trim();
+
             var user = await _context.Users
                 .AsNoTracking()
                 .Include(u => u.AlbumReviews)
                     .ThenInclude(r => r.Album)
                 .Include(u => u.TrackReviews)
-                .FirstOrDefaultAsync(u => u.Username == username);
+                .FirstOrDefaultAsync(u => u.Username == cleanUsername);
 
             if (user == null)
             {
