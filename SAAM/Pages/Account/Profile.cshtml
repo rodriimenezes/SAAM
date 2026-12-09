@@ -1,0 +1,110 @@
+﻿@page "{username}"
+@model SAAM.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = $"Perfil de {Model.ProfileUser.Username}";
+}
+
+<div class="container mt-4">
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <div class="d-flex align-items-center gap-2">
+                    <h2 class="mb-0">@Model.ProfileUser.Username</h2>
+                    @if (Model.IsOwnProfile)
+                    {
+                        <span class="badge bg-primary">Seu perfil</span>
+                    }
+                </div>
+                <p class="text-muted mb-0 mt-1">Membro da comunidade SAAM</p>
+            </div>
+
+            <div class="d-flex gap-4 text-center">
+                <div>
+                    <h4 class="mb-0">@Model.AlbumReviews.Count</h4>
+                    <small class="text-muted">Álbuns avaliados</small>
+                </div>
+                <div>
+                    <h4 class="mb-0">@Model.TotalTracksReviewed</h4>
+                    <small class="text-muted">Faixas avaliadas</small>
+                </div>
+                <div>
+                    <h4 class="mb-0">@Model.AverageGivenRating.ToString("0.0")</h4>
+                    <small class="text-muted">Média das notas</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mb-3">Avaliações de Álbuns</h3>
+
+    @if (Model.AlbumReviews.Any())
+    {
+        <div class="row g-3">
+            @foreach (var review in Model.AlbumReviews)
+            {
+                <div class="col-12">
+                    <div class="card shadow-sm">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-md-2 text-center p-2">
+                                @if (!string.IsNullOrEmpty(review.Album.CoverUrl))
+                                {
+                                    <img src="@review.Album.CoverUrl"
+                                         alt="Capa de @review.Album.Name"
+                                         class="img-fluid rounded"
+                                         style="max-height: 140px; object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded mx-auto"
+                                         style="width: 140px; height: 140px;">
+                                        Sem capa
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="col-md-10">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start gap-2">
+                                        <div>
+                                            <h5 class="card-title mb-1">
+                                                <a asp-page="/Album/Index"
+                                                   asp-route-id="@review.Album.SpotifyId"
+                                                   class="text-decoration-none">
+                                                    @review.Album.Name
+                                                </a>
+                                            </h5>
+                                            <p class="text-muted small mb-2">
+                                                @review.Album.Artists • @review.Album.ReleaseDate
+                                            </p>
+                                        </div>
+
+                                        <span class="badge bg-success fs-6">
+                                            Nota: @review.Rating.ToString("0.0") / 10
+                                        </span>
+                                    </div>
+
+                                    @if (!string.IsNullOrWhiteSpace(review.Description))
+                                    {
+                                        <p class="card-text mb-0">@review.Description</p>
+                                    }
+                                    else
+                                    {
+                                        <p class="card-text text-muted fst-italic mb-0">
+                                            Nenhuma resenha escrita para este álbum.
+                                        </p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            @Model.ProfileUser.Username ainda não avaliou nenhum álbum.
+        </div>
+    }
+</div>
