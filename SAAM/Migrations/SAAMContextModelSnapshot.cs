@@ -30,13 +30,34 @@ namespace SAAM.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Artists")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<double>("AverageRating")
                         .HasColumnType("float");
+
+                    b.Property<string>("CoverUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ReleaseDate")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SpotifyId")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("SpotifyUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TotalTracks")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -97,15 +118,13 @@ namespace SAAM.Migrations
                     b.Property<int>("DurationSeconds")
                         .HasColumnType("int");
 
-                    b.Property<int>("RatingCount")
-                        .HasColumnType("int");
-
                     b.Property<string>("SpotifyId")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Title")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("TrackNumber")

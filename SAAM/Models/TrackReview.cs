@@ -7,22 +7,18 @@
         public User? User { get; set; }
         public int TrackId { get; set; }
         public Track? Track { get; set; }
-        public double Rating { get; set; }
+        public double Rating { get; set; } = 0.0;
         public DateTime ReviewDate { get; set; } = DateTime.Now;
 
-        public TrackReview(int id, int userId, int trackId, double rating)
+        public TrackReview()
         {
-            Id = id;
-            UserId = userId;
-            TrackId = trackId;
-            Rating = rating;
+
         }
 
-        // TODO: tratar os erros.
-        public void UpdateRating(double newRating)
+        public TrackReview(int userId, int trackId)
         {
-            Rating = newRating;
-            ReviewDate = DateTime.Now;
+            UserId = userId;
+            TrackId = trackId;
         }
     }
 }

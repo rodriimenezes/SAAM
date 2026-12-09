@@ -1,0 +1,41 @@
+﻿@page "{spotifyId}"
+@model SAAM.Pages.Review.CreateModel
+@{
+    ViewData["Title"] = "Criar Avaliação - " + Model.Album?.Name;
+}
+
+<h2 class="text-center">Criar Avaliação - @Model.Album?.Name</h2>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    @for (int i = 0; i < Model.TrackReviews.Count; i++)
+    {
+        var trackTitle = Model.Album?.Tracks
+            .FirstOrDefault(t => t.Id == Model.TrackReviews[i].TrackId)?.Title ?? $"Faixa {i + 1}";
+
+        <div class="mb-3">
+            <input type="hidden" asp-for="TrackReviews[i].TrackId" />
+            <input type="hidden" asp-for="TrackReviews[i].UserId" />
+
+            <label asp-for="TrackReviews[i].Rating" class="form-label">@trackTitle</label>
+            <input asp-for="TrackReviews[i].Rating" class="form-control" type="number" min="0" max="10" step="0.1" />
+            <span asp-validation-for="TrackReviews[i].Rating" class="text-danger"></span>
+        </div>
+    }
+
+    <div class="mb-3">
+        <input type="hidden" asp-for="AlbumReview.AlbumId" />
+        <input type="hidden" asp-for="AlbumReview.UserId" />
+
+        <label asp-for="AlbumReview.Description" class="form-label">Descrição da Avaliação</label>
+        <textarea asp-for="AlbumReview.Description" class="form-control"></textarea>
+        <span asp-validation-for="AlbumReview.Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Enviar Avaliação</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

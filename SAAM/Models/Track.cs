@@ -8,28 +8,19 @@
         public Album? Album { get; set; }
         public int TrackNumber { get; set; }
         public int DurationSeconds { get; set; }
-        public int RatingCount { get; set; } = 0;
         public double AverageRating { get; set; } = 0.0;
-        public string? Title { get; set; }
+        public string Title { get; set; }
 
         public List<TrackReview> TrackReviews { get; set; } = new List<TrackReview>();
 
-        public Track(int id, int albumId, int trackNumber, int durationSeconds, string title) 
+        public Track(int albumId, string spotifyId, int trackNumber, int durationSeconds, string title) 
         {
-            Id = id;
             AlbumId = albumId;
+            SpotifyId = spotifyId;
             TrackNumber = trackNumber;
             DurationSeconds = durationSeconds;
             Title = title;
         }
-
-        public Track() { }
-
-        
-        public void UpdateAverageRating(double newRating)
-        {
-            RatingCount++;
-            AverageRating = (AverageRating + newRating)/RatingCount;
-        }
+  
     }
 }

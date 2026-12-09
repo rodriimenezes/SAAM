@@ -1,26 +1,26 @@
 ﻿@page "{id}"
 @model SAAM.Pages.Album.IndexModel
 @{
-    ViewData["Title"] = "Álbum";
+    ViewData["Title"] = Model.DbAlbum == null ? Model.SpotifyAlbum.Name : Model.DbAlbum.Name;
 }
 
-@if (Model.Album != null)
+@if (Model.SpotifyAlbum != null)
 {
     <div class="card" style="display: flex; flex-direction: row; align-items: center; justify-content: start; padding-left: 1rem;">
         @if (Model.AlbumCover != null)
         {
-            <img src="@Model.AlbumCover.Url" class="card-img-top" alt="@Model.Album.Name" style="height: 200px; width: 200px;">
+            <img src="@Model.AlbumCover.Url" class="card-img-top" alt="@Model.SpotifyAlbum.Name" style="height: 200px; width: 200px;">
         }
         <div class="card-body">
-            <h5 class="card-title"><strong>@Model.Album.Name</strong></h5>
-            <p class="card-text">Artista@(Model.Album.Artists.Count == 1 ? "" : "s"): @string.Join(", ", Model.Album.Artists.Select(a => a.Name))</p>
-            <p class="card-text">Lançamento: @Model.Album.ReleaseDate</p>
-            <p class="card-text">Total de faixas: @Model.Album.TotalTracks</p>
-            <a href="@Model.Album.ExternalUrls["spotify"]" target="_blank" class="btn btn-secondary">Abrir no Spotify</a>
+            <h5 class="card-title"><strong>@Model.SpotifyAlbum.Name</strong></h5>
+            <p class="card-text">Artista@(Model.SpotifyAlbum.Artists.Count == 1 ? "" : "s"): @string.Join(", ", Model.SpotifyAlbum.Artists.Select(a => a.Name))</p>
+            <p class="card-text">Lançamento: @Model.SpotifyAlbum.ReleaseDate</p>
+            <p class="card-text">Total de faixas: @Model.SpotifyAlbum.TotalTracks</p>
+            <a href="@Model.SpotifyAlbum.ExternalUrls["spotify"]" target="_blank" class="btn btn-secondary">Abrir no Spotify</a>
 
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <a href="#" class="btn btn-primary">Criar Avaliação</a>
+                <a asp-page="/Review/Create" asp-route-spotifyId="@Model.SpotifyAlbum.Id" class="btn btn-primary">Criar Avaliação</a>
             }
             else
             {
@@ -40,4 +40,51 @@
         </ul>
     }
 }
+
+@if (Model.DbAlbum != null)
+{
+    <div class="card" style="display: flex; flex-direction: row; align-items: center; justify-content: start; padding-left: 1rem;">
+        @if (Model.DbAlbum.CoverUrl != null)
+        {
+            <img src="@Model.DbAlbum.CoverUrl" class="card-img-top" alt="@Model.DbAlbum.Name" style="height: 200px; width: 200px;">
+        }
+        <div class="card-body">
+            <h5 class="card-title"><strong>@Model.DbAlbum.Name</strong></h5>
+            <p class="card-text">Artista@(Model.DbAlbum.Artists.Contains(',') ? "s" : ""): @Model.DbAlbum.Artists</p>
+            <p class="card-text">Lançamento: @Model.DbAlbum.ReleaseDate</p>
+            <p class="card-text">Total de faixas: @Model.DbAlbum.TotalTracks</p>
+            <p class="card-text">Avaliação Média: @Model.DbAlbum.AverageRating.ToString("0.0")/10</p>
+            <p class="card-text">Quantidade de Avaliações: @Model.DbAlbum.AlbumReviews.Count</p>
+
+            @if (!string.IsNullOrEmpty(Model.DbAlbum.SpotifyUrl))
+            {
+                <a href="@Model.DbAlbum.SpotifyUrl" target="_blank" class="btn btn-secondary">Abrir no Spotify</a>
+            }
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Review/Create" asp-route-spotifyId="@Model.DbAlbum.SpotifyId" class="btn btn-primary">Criar Avaliação</a>
+            }
+            else
+            {
+                <a asp-page="/Account/Login" class="btn btn-primary">Fazer Login para Criar Avaliação</a>
+            }
+        </div>
+    </div>
+
+    @if (Model.DbAlbum.Tracks.Any())
+    {
+        <h5 class="card-title">Faixas</h5>
+        <ul class="list-group">
+            @foreach (var track in Model.DbAlbum.Tracks)
+            {
+                <li class="list-group-item">@track.TrackNumber. @track.Title</li>
+            }
+        </ul>
+    }
+}
+
+<form method="post" asp-page-handler="Atualizar">
+    <button type="submit" class="btn btn-outline-primary btn-sm">Sincronizar com Spotify</button>
+</form>
 
